@@ -387,18 +387,36 @@ function App() {
           <div className="toolbar-row">
             <h2 className="panel-title">👥 Students Directory</h2>
             
-            <div className="filter-toggle">
+            <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+              <div className="filter-toggle">
+                <button 
+                  className={`filter-btn ${!filterEligibleOnly ? 'active' : ''}`}
+                  onClick={() => setFilterEligibleOnly(false)}
+                >
+                  All
+                </button>
+                <button 
+                  className={`filter-btn ${filterEligibleOnly ? 'active' : ''}`}
+                  onClick={() => setFilterEligibleOnly(true)}
+                >
+                  Eligible Only (Python + CGPA ≥ 7)
+                </button>
+              </div>
+
               <button 
-                className={`filter-btn ${!filterEligibleOnly ? 'active' : ''}`}
-                onClick={() => setFilterEligibleOnly(false)}
+                className="filter-btn"
+                onClick={() => window.print()}
+                style={{
+                  background: 'rgba(6, 182, 212, 0.12)',
+                  border: '1px solid rgba(6, 182, 212, 0.3)',
+                  color: '#22d3ee',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.35rem',
+                  fontWeight: '600'
+                }}
               >
-                All
-              </button>
-              <button 
-                className={`filter-btn ${filterEligibleOnly ? 'active' : ''}`}
-                onClick={() => setFilterEligibleOnly(true)}
-              >
-                Eligible Only (Python + CGPA ≥ 7)
+                🖨️ Download PDF
               </button>
             </div>
           </div>
